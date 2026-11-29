@@ -322,7 +322,11 @@ def make_chat_files(paths, splits=("train", "val"), in_dir=DRIVE_PROCESSED, out_
               f"gold failed {len(dropped)} {summary[name]['gold_failed_by_outcome']} | "
               f"empty result (kept) {empty} | tidied {n_tidied} -> {out_file} ({size_mb:.0f} MB)")
 
-    (out_dir / "sft_summary.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False))
+    # add to the existing summary (so building train_plus_synth later keeps train/val's numbers)
+    summary_file = out_dir / "sft_summary.json"
+    all_summary = json.loads(summary_file.read_text()) if summary_file.exists() else {}
+    all_summary.update(summary)
+    summary_file.write_text(json.dumps(all_summary, indent=1, ensure_ascii=False))
     print(f"Saved {out_dir / 'sft_summary.json'}")
     return summary
 
