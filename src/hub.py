@@ -19,20 +19,24 @@ HF_REPO = "Sameer-ahmed/text2sql-raw"   # private dataset repo (also holds bird_
 
 
 def hf_token():
-    """HF_TOKEN from the environment, Colab secrets, or Kaggle secrets (first one found)."""
+    """HF_TOKEN from the environment, Kaggle secrets, or Colab secrets.
+
+    Decides the platform from environment variables each platform sets, not from
+    which packages import: Kaggle has the google.colab package installed too, but
+    Colab's secrets only work inside Colab.
+    """
     if os.environ.get("HF_TOKEN"):
         return os.environ["HF_TOKEN"]
-    try:
-        from google.colab import userdata
-        return userdata.get("HF_TOKEN")
-    except ImportError:
-        pass
-    try:
+    if "KAGGLE_KERNEL_RUN_TYPE" in os.environ:          # set on Kaggle
         from kaggle_secrets import UserSecretsClient
-        return UserSecretsClient().get_secret("HF_TOKEN")
-    except ImportError:
-        pass
-    raise RuntimeError("HF_TOKEN not found: add it as a Colab or Kaggle secret")
+        token = UserSecretsClient().get_secret("HF_TOKEN")
+    elif "COLAB_RELEASE_TAG" in os.environ:             # set on Colab
+        from google.colab import userdata
+        token = userdata.get("HF_TOKEN")
+    else:
+        raise RuntimeError("HF_TOKEN not found: set it as an environment variable or a Colab/Kaggle secret")
+    os.environ["HF_TOKEN"] = token                      # remember it for the rest of the session
+    return token
 
 
 def push(local_path, repo_path, repo_id=HF_REPO):
