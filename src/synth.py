@@ -138,16 +138,26 @@ def generate_texts(llm, in_file, out_file, temperature, max_tokens):
 
 # ---------------------------------------------------------------- step 2: filter (CPU)
 def parse_pairs(text):
-    """Pull {"question", "evidence", "sql"} objects out of the model's text, one per line.
-    Lines that aren't valid JSON with a question and sql are skipped."""
-    pairs = []
-    for line in text.splitlines():
-        line = line.strip().rstrip(",")
-        if not line.startswith("{"):
-            continue
+    """Pull {"question", "evidence", "sql"} objects out of the model's text.
+
+    Works whether the model wrote one object per line or spread each object over
+    several lines (the 7B does the latter): it scans for each '{' and lets the JSON
+    decoder read one whole object from there. Broken or cut-off objects (e.g. the
+    last one when the answer hit the token limit) are skipped.
+    """
+    decoder = json.JSONDecoder()
+    pairs, i = [], 0
+    while True:
+        i = text.find("{", i)
+        if i == -1:
+            break
         try:
-            obj = json.loads(line)
+            obj, end = decoder.raw_decode(text, i)
         except json.JSONDecodeError:
+            i += 1            # not a valid object here: keep looking
+            continue
+        i = end
+        if not isinstance(obj, dict):
             continue
         q, sql = str(obj.get("question", "")).strip(), str(obj.get("sql", "")).strip()
         if q and sql:
