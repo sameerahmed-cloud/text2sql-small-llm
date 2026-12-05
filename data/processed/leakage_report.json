@@ -1,0 +1,82 @@
+{
+ "files": {
+  "train": [
+   "sft_train.jsonl",
+   "sft_train_plus_synth.jsonl"
+  ],
+  "val": "sft_val.jsonl",
+  "test": [
+   "test_bird.jsonl",
+   "test_spider.jsonl"
+  ]
+ },
+ "shared_databases_learn_test": [],
+ "shared_databases_train_val": [],
+ "identical_questions": 12,
+ "identical_same_db": 0,
+ "near_duplicates": 0,
+ "near_dup_level": 0.9,
+ "identical_examples": [
+  {
+   "train": "spider-train-381 (flight_1)",
+   "test": "spider-dev-191 (flight_2)",
+   "question": "How many flights do we have?"
+  },
+  {
+   "train": "spider-train-1093 (match_season)",
+   "test": "spider-dev-474 (wta_1)",
+   "question": "How many players are from each country?"
+  },
+  {
+   "train": "spider-train-1719 (riding_club)",
+   "test": "spider-dev-430 (wta_1)",
+   "question": "How many players are there?"
+  },
+  {
+   "train": "spider-train-6400 (cre_Docs_and_Epenses)",
+   "test": "spider-dev-298 (cre_Doc_Template_Mgt)",
+   "question": "Count the number of documents."
+  },
+  {
+   "train": "spider-train-6641 (driving_school)",
+   "test": "spider-dev-259 (employee_hire_evaluation)",
+   "question": "How many employees are there?"
+  },
+  {
+   "train": "spider-train-6808 (flight_4)",
+   "test": "spider-dev-188 (flight_2)",
+   "question": "What is the total number of airlines?"
+  },
+  {
+   "train": "spider-train-381 (flight_1)",
+   "test": "spider-dev-191 (flight_2)",
+   "question": "How many flights do we have?"
+  },
+  {
+   "train": "spider-train-1093 (match_season)",
+   "test": "spider-dev-474 (wta_1)",
+   "question": "How many players are from each country?"
+  },
+  {
+   "train": "spider-train-1719 (riding_club)",
+   "test": "spider-dev-430 (wta_1)",
+   "question": "How many players are there?"
+  },
+  {
+   "train": "spider-train-6400 (cre_Docs_and_Epenses)",
+   "test": "spider-dev-298 (cre_Doc_Template_Mgt)",
+   "question": "Count the number of documents."
+  },
+  {
+   "train": "spider-train-6641 (driving_school)",
+   "test": "spider-dev-259 (employee_hire_evaluation)",
+   "question": "How many employees are there?"
+  },
+  {
+   "train": "spider-train-6808 (flight_4)",
+   "test": "spider-dev-188 (flight_2)",
+   "question": "What is the total number of airlines?"
+  }
+ ],
+ "near_examples": []
+}

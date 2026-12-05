@@ -1,0 +1,762 @@
+{
+ "train": {
+  "questions_in": 14601,
+  "excluded_db": 847,
+  "gold_failed": 36,
+  "gold_failed_by_outcome": {
+   "no such column/table": 11,
+   "other error": 2,
+   "timeout": 23
+  },
+  "gold_empty_result_kept": 448,
+  "gold_tidied": 4978,
+  "examples_out": 13718,
+  "by_source": {
+   "spider": 6202,
+   "bird_train": 7516
+  },
+  "file_mb": 73.1,
+  "dropped": [
+   {
+    "id": "spider-train-3153",
+    "db_id": "assets_maintenance",
+    "ok": false,
+    "outcome": "no such column/table",
+    "error": "no such table: Ref_Company_Types",
+    "rows": null,
+    "seconds": 0.0
+   },
+   {
+    "id": "spider-train-4513",
+    "db_id": "document_management",
+    "ok": false,
+    "outcome": "other error",
+    "error": "ORDER BY clause should come after INTERSECT not before",
+    "rows": null,
+    "seconds": 0.0
+   },
+   {
+    "id": "spider-train-4514",
+    "db_id": "document_management",
+    "ok": false,
+    "outcome": "other error",
+    "error": "ORDER BY clause should come after INTERSECT not before",
+    "rows": null,
+    "seconds": 0.0
+   },
+   {
+    "id": "bird_train-train-5",
+    "db_id": "movie_platform",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.03
+   },
+   {
+    "id": "bird_train-train-6",
+    "db_id": "movie_platform",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.08
+   },
+   {
+    "id": "bird_train-train-7",
+    "db_id": "movie_platform",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.0
+   },
+   {
+    "id": "bird_train-train-115",
+    "db_id": "movie_platform",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.02
+   },
+   {
+    "id": "bird_train-train-1048",
+    "db_id": "talkingdata",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.0
+   },
+   {
+    "id": "bird_train-train-1050",
+    "db_id": "talkingdata",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.01
+   },
+   {
+    "id": "bird_train-train-1052",
+    "db_id": "talkingdata",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.01
+   },
+   {
+    "id": "bird_train-train-1103",
+    "db_id": "talkingdata",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.0
+   },
+   {
+    "id": "bird_train-train-1108",
+    "db_id": "talkingdata",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.01
+   },
+   {
+    "id": "bird_train-train-1174",
+    "db_id": "talkingdata",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.0
+   },
+   {
+    "id": "bird_train-train-2105",
+    "db_id": "world_development_indicators",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.04
+   },
+   {
+    "id": "bird_train-train-2142",
+    "db_id": "world_development_indicators",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.08
+   },
+   {
+    "id": "bird_train-train-2143",
+    "db_id": "world_development_indicators",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.07
+   },
+   {
+    "id": "bird_train-train-2462",
+    "db_id": "shooting",
+    "ok": false,
+    "outcome": "no such column/table",
+    "error": "no such column: officer_count",
+    "rows": null,
+    "seconds": 0.0
+   },
+   {
+    "id": "bird_train-train-2464",
+    "db_id": "shooting",
+    "ok": false,
+    "outcome": "no such column/table",
+    "error": "no such column: grand_jury_disposition",
+    "rows": null,
+    "seconds": 0.0
+   },
+   {
+    "id": "bird_train-train-2467",
+    "db_id": "shooting",
+    "ok": false,
+    "outcome": "no such column/table",
+    "error": "no such column: T1.grand_jury_disposition",
+    "rows": null,
+    "seconds": 0.0
+   },
+   {
+    "id": "bird_train-train-2470",
+    "db_id": "shooting",
+    "ok": false,
+    "outcome": "no such column/table",
+    "error": "no such column: T1.grand_jury_disposition",
+    "rows": null,
+    "seconds": 0.0
+   },
+   {
+    "id": "bird_train-train-2512",
+    "db_id": "app_store",
+    "ok": false,
+    "outcome": "no such column/table",
+    "error": "no such column: Last Updated",
+    "rows": null,
+    "seconds": 0.0
+   },
+   {
+    "id": "bird_train-train-2513",
+    "db_id": "app_store",
+    "ok": false,
+    "outcome": "no such column/table",
+    "error": "no such column: T1.Last Updated",
+    "rows": null,
+    "seconds": 0.0
+   },
+   {
+    "id": "bird_train-train-2518",
+    "db_id": "app_store",
+    "ok": false,
+    "outcome": "no such column/table",
+    "error": "no such column: T1.Current Ver",
+    "rows": null,
+    "seconds": 0.0
+   },
+   {
+    "id": "bird_train-train-2525",
+    "db_id": "app_store",
+    "ok": false,
+    "outcome": "no such column/table",
+    "error": "no such column: Android Ver",
+    "rows": null,
+    "seconds": 0.0
+   },
+   {
+    "id": "bird_train-train-2558",
+    "db_id": "app_store",
+    "ok": false,
+    "outcome": "no such column/table",
+    "error": "no such column: T1.Last Updated",
+    "rows": null,
+    "seconds": 0.0
+   },
+   {
+    "id": "bird_train-train-2567",
+    "db_id": "app_store",
+    "ok": false,
+    "outcome": "no such column/table",
+    "error": "no such column: T1.Current Ver",
+    "rows": null,
+    "seconds": 0.0
+   },
+   {
+    "id": "bird_train-train-3147",
+    "db_id": "donor",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.06
+   },
+   {
+    "id": "bird_train-train-3151",
+    "db_id": "donor",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.35
+   },
+   {
+    "id": "bird_train-train-3157",
+    "db_id": "donor",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.07
+   },
+   {
+    "id": "bird_train-train-3168",
+    "db_id": "donor",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.02
+   },
+   {
+    "id": "bird_train-train-3169",
+    "db_id": "donor",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.02
+   },
+   {
+    "id": "bird_train-train-8190",
+    "db_id": "sales_in_weather",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.0
+   },
+   {
+    "id": "bird_train-train-8820",
+    "db_id": "food_inspection",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.0
+   },
+   {
+    "id": "bird_train-train-8994",
+    "db_id": "bike_share_1",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.01
+   },
+   {
+    "id": "bird_train-train-8997",
+    "db_id": "bike_share_1",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.05
+   },
+   {
+    "id": "bird_train-train-9002",
+    "db_id": "bike_share_1",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 32.09
+   }
+  ]
+ },
+ "val": {
+  "questions_in": 1634,
+  "excluded_db": 0,
+  "gold_failed": 6,
+  "gold_failed_by_outcome": {
+   "timeout": 6
+  },
+  "gold_empty_result_kept": 60,
+  "gold_tidied": 479,
+  "examples_out": 1628,
+  "by_source": {
+   "spider": 701,
+   "bird_train": 927
+  },
+  "file_mb": 10.4,
+  "dropped": [
+   {
+    "id": "bird_train-train-6720",
+    "db_id": "retails",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.0
+   },
+   {
+    "id": "bird_train-train-6759",
+    "db_id": "retails",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.0
+   },
+   {
+    "id": "bird_train-train-6771",
+    "db_id": "retails",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.05
+   },
+   {
+    "id": "bird_train-train-6775",
+    "db_id": "retails",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.02
+   },
+   {
+    "id": "bird_train-train-6797",
+    "db_id": "retails",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.03
+   },
+   {
+    "id": "bird_train-train-6836",
+    "db_id": "retails",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.02
+   }
+  ]
+ },
+ "train_plus_synth": {
+  "questions_in": 17413,
+  "excluded_db": 847,
+  "gold_failed": 36,
+  "gold_failed_by_outcome": {
+   "no such column/table": 11,
+   "other error": 2,
+   "timeout": 23
+  },
+  "gold_empty_result_kept": 448,
+  "gold_tidied": 4978,
+  "examples_out": 16530,
+  "by_source": {
+   "spider": 8181,
+   "bird_train": 8349
+  },
+  "file_mb": 83.3,
+  "dropped": [
+   {
+    "id": "spider-train-3153",
+    "db_id": "assets_maintenance",
+    "ok": false,
+    "outcome": "no such column/table",
+    "error": "no such table: Ref_Company_Types",
+    "rows": null,
+    "seconds": 0.0
+   },
+   {
+    "id": "spider-train-4513",
+    "db_id": "document_management",
+    "ok": false,
+    "outcome": "other error",
+    "error": "ORDER BY clause should come after INTERSECT not before",
+    "rows": null,
+    "seconds": 0.0
+   },
+   {
+    "id": "spider-train-4514",
+    "db_id": "document_management",
+    "ok": false,
+    "outcome": "other error",
+    "error": "ORDER BY clause should come after INTERSECT not before",
+    "rows": null,
+    "seconds": 0.0
+   },
+   {
+    "id": "bird_train-train-5",
+    "db_id": "movie_platform",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.03
+   },
+   {
+    "id": "bird_train-train-6",
+    "db_id": "movie_platform",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.08
+   },
+   {
+    "id": "bird_train-train-7",
+    "db_id": "movie_platform",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.0
+   },
+   {
+    "id": "bird_train-train-115",
+    "db_id": "movie_platform",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.02
+   },
+   {
+    "id": "bird_train-train-1048",
+    "db_id": "talkingdata",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.0
+   },
+   {
+    "id": "bird_train-train-1050",
+    "db_id": "talkingdata",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.01
+   },
+   {
+    "id": "bird_train-train-1052",
+    "db_id": "talkingdata",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.01
+   },
+   {
+    "id": "bird_train-train-1103",
+    "db_id": "talkingdata",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.0
+   },
+   {
+    "id": "bird_train-train-1108",
+    "db_id": "talkingdata",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.01
+   },
+   {
+    "id": "bird_train-train-1174",
+    "db_id": "talkingdata",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.0
+   },
+   {
+    "id": "bird_train-train-2105",
+    "db_id": "world_development_indicators",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.04
+   },
+   {
+    "id": "bird_train-train-2142",
+    "db_id": "world_development_indicators",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.08
+   },
+   {
+    "id": "bird_train-train-2143",
+    "db_id": "world_development_indicators",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.07
+   },
+   {
+    "id": "bird_train-train-2462",
+    "db_id": "shooting",
+    "ok": false,
+    "outcome": "no such column/table",
+    "error": "no such column: officer_count",
+    "rows": null,
+    "seconds": 0.0
+   },
+   {
+    "id": "bird_train-train-2464",
+    "db_id": "shooting",
+    "ok": false,
+    "outcome": "no such column/table",
+    "error": "no such column: grand_jury_disposition",
+    "rows": null,
+    "seconds": 0.0
+   },
+   {
+    "id": "bird_train-train-2467",
+    "db_id": "shooting",
+    "ok": false,
+    "outcome": "no such column/table",
+    "error": "no such column: T1.grand_jury_disposition",
+    "rows": null,
+    "seconds": 0.0
+   },
+   {
+    "id": "bird_train-train-2470",
+    "db_id": "shooting",
+    "ok": false,
+    "outcome": "no such column/table",
+    "error": "no such column: T1.grand_jury_disposition",
+    "rows": null,
+    "seconds": 0.0
+   },
+   {
+    "id": "bird_train-train-2512",
+    "db_id": "app_store",
+    "ok": false,
+    "outcome": "no such column/table",
+    "error": "no such column: Last Updated",
+    "rows": null,
+    "seconds": 0.0
+   },
+   {
+    "id": "bird_train-train-2513",
+    "db_id": "app_store",
+    "ok": false,
+    "outcome": "no such column/table",
+    "error": "no such column: T1.Last Updated",
+    "rows": null,
+    "seconds": 0.0
+   },
+   {
+    "id": "bird_train-train-2518",
+    "db_id": "app_store",
+    "ok": false,
+    "outcome": "no such column/table",
+    "error": "no such column: T1.Current Ver",
+    "rows": null,
+    "seconds": 0.0
+   },
+   {
+    "id": "bird_train-train-2525",
+    "db_id": "app_store",
+    "ok": false,
+    "outcome": "no such column/table",
+    "error": "no such column: Android Ver",
+    "rows": null,
+    "seconds": 0.0
+   },
+   {
+    "id": "bird_train-train-2558",
+    "db_id": "app_store",
+    "ok": false,
+    "outcome": "no such column/table",
+    "error": "no such column: T1.Last Updated",
+    "rows": null,
+    "seconds": 0.0
+   },
+   {
+    "id": "bird_train-train-2567",
+    "db_id": "app_store",
+    "ok": false,
+    "outcome": "no such column/table",
+    "error": "no such column: T1.Current Ver",
+    "rows": null,
+    "seconds": 0.0
+   },
+   {
+    "id": "bird_train-train-3147",
+    "db_id": "donor",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.06
+   },
+   {
+    "id": "bird_train-train-3151",
+    "db_id": "donor",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.35
+   },
+   {
+    "id": "bird_train-train-3157",
+    "db_id": "donor",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.07
+   },
+   {
+    "id": "bird_train-train-3168",
+    "db_id": "donor",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.02
+   },
+   {
+    "id": "bird_train-train-3169",
+    "db_id": "donor",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.02
+   },
+   {
+    "id": "bird_train-train-8190",
+    "db_id": "sales_in_weather",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.0
+   },
+   {
+    "id": "bird_train-train-8820",
+    "db_id": "food_inspection",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.0
+   },
+   {
+    "id": "bird_train-train-8994",
+    "db_id": "bike_share_1",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.01
+   },
+   {
+    "id": "bird_train-train-8997",
+    "db_id": "bike_share_1",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 30.05
+   },
+   {
+    "id": "bird_train-train-9002",
+    "db_id": "bike_share_1",
+    "ok": false,
+    "outcome": "timeout",
+    "error": "interrupted",
+    "rows": null,
+    "seconds": 32.09
+   }
+  ]
+ }
+}
