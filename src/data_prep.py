@@ -26,7 +26,7 @@ import json
 import random
 import re
 import sqlite3
-from collections import Counter
+from collections import Counter, defaultdict
 from itertools import combinations
 from pathlib import Path
 
@@ -427,3 +427,105 @@ def verify_tidy(records, paths, n=200, seed=SEED, timeout_s=None):
           f"{len(sample) - len(bad)}/{len(sample)} sampled give identical results")
     if bad:
         raise AssertionError(f"tidy_sql changed the result of: {bad[:10]}")
+
+
+# ---------------------------------------------------------------- 2.4 leakage check
+NEAR_DUP_LEVEL = 0.9   # word-overlap similarity (0-1) at which two questions count as near-duplicates
+
+
+def _question_of(row):
+    """The question text of a split record, or of a chat example (from its 'Question: ...' line)."""
+    if row.get("question"):
+        return row["question"]
+    user = [m["content"] for m in row["messages"] if m["role"] == "user"][-1]
+    for line in reversed(user.splitlines()):
+        if line.startswith("Question: "):
+            return line[len("Question: "):]
+    return ""
+
+
+def _norm_text(q):
+    return " ".join(q.lower().split()).rstrip("?. ")
+
+
+def check_leakage(train_files=("sft_train.jsonl", "sft_train_plus_synth.jsonl"), val_file="sft_val.jsonl",
+                  test_files=("test_bird.jsonl", "test_spider.jsonl"), data_dir=DRIVE_PROCESSED, show=5):
+    """Prove the exam hasn't leaked into the files the model learns or is tuned on.
+
+    Checks exactly the files used in training (the sft_* chat files, read back from disk):
+      1. no database (by name) is in both training/validation and a test set  -> FAILS if found
+      2. no database is in both training and validation                      -> FAILS if found
+      3. questions that are identical or nearly identical to a test question -> REPORTED
+         Same wording on a DIFFERENT database has a different answer (other
+         tables, other data), so these aren't leaks; they're listed so you can
+         look, and the counts go in the data card.
+    Run it before every training run. Returns a report dict (also saved as leakage_report.json).
+    """
+    from sklearn.feature_extraction.text import TfidfVectorizer
+
+    data_dir = Path(data_dir)
+
+    def load(files):
+        rows = []
+        for f in files:
+            for r in read_jsonl(data_dir / f):
+                rows.append({"file": f, "id": r["id"], "db_id": r["db_id"], "question": _question_of(r)})
+        return rows
+
+    train, val, test = load(train_files), load([val_file] if val_file else []), load(test_files)
+    dbs = lambda rows: {r["db_id"].lower() for r in rows}
+    learn = train + val
+
+    # 1 + 2: databases
+    shared_test = sorted(dbs(learn) & dbs(test))
+    shared_val = sorted(dbs(train) & dbs(val))
+
+    # 3a: identical question text
+    test_by_q = defaultdict(list)
+    for t in test:
+        test_by_q[_norm_text(t["question"])].append(t)
+    exact = [(r, t) for r in learn for t in test_by_q.get(_norm_text(r["question"]), [])]
+
+    # 3b: near-identical: TF-IDF word vectors, cosine similarity, in chunks to save memory
+    vec = TfidfVectorizer(ngram_range=(1, 2), lowercase=True).fit([r["question"] for r in learn + test])
+    T = vec.transform([t["question"] for t in test])
+    near = []
+    for start in range(0, len(learn), 2000):
+        chunk = learn[start:start + 2000]
+        sims = (vec.transform([r["question"] for r in chunk]) @ T.T).toarray()
+        for i, j in zip(*(sims >= NEAR_DUP_LEVEL).nonzero()):
+            if _norm_text(chunk[i]["question"]) != _norm_text(test[j]["question"]):
+                near.append((round(float(sims[i, j]), 3), chunk[i], test[j]))
+    near.sort(key=lambda x: -x[0])
+
+    report = {
+        "files": {"train": list(train_files), "val": val_file, "test": list(test_files)},
+        "shared_databases_learn_test": shared_test,
+        "shared_databases_train_val": shared_val,
+        "identical_questions": len(exact),
+        "identical_same_db": sum(r["db_id"].lower() == t["db_id"].lower() for r, t in exact),
+        "near_duplicates": len(near),
+        "near_dup_level": NEAR_DUP_LEVEL,
+        "identical_examples": [{"train": f"{r['id']} ({r['db_id']})", "test": f"{t['id']} ({t['db_id']})",
+                                "question": r["question"]} for r, t in exact[:50]],
+        "near_examples": [{"similarity": s, "train": f"{r['id']} ({r['db_id']}): {r['question']}",
+                           "test": f"{t['id']} ({t['db_id']}): {t['question']}"} for s, r, t in near[:50]],
+    }
+    (data_dir / "leakage_report.json").write_text(json.dumps(report, indent=1, ensure_ascii=False))
+
+    print(f"Checked {len(train)} train + {len(val)} val rows against {len(test)} test questions")
+    print(f"  1. databases shared with test:   {len(shared_test)} {shared_test[:10]}")
+    print(f"  2. databases shared train/val:   {len(shared_val)} {shared_val[:10]}")
+    print(f"  3. identical questions:          {len(exact)} (on the same database: {report['identical_same_db']})")
+    print(f"     near-identical (≥{NEAR_DUP_LEVEL}):       {len(near)}")
+    for ex in report["identical_examples"][:show]:
+        print(f"     = {ex['question']!r}  train {ex['train']} | test {ex['test']}")
+    for ex in report["near_examples"][:show]:
+        print(f"     ≈ {ex['similarity']}  {ex['train']}\n            {ex['test']}")
+    print(f"Saved {data_dir / 'leakage_report.json'}")
+
+    if shared_test or shared_val or report["identical_same_db"]:
+        raise AssertionError("LEAK: a database (or a question on the same database) is in both "
+                             "learning and test data. Do not train until this is fixed.")
+    print("✓ No leakage: no shared databases; same-wording questions are on different databases")
+    return report
