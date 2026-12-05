@@ -257,11 +257,23 @@ def grade_round_trip(paths, synth_dir=DRIVE_SYNTH, out_file=None):
     cands = read_jsonl(synth_dir / "candidates.jsonl")
     answers = {r["key"]: r["output"] for r in read_jsonl(synth_dir / "roundtrip_outputs.jsonl")}
 
+    from src.evaluate import run_sql
+
     agree, outcomes = [], Counter()
     for i, r in enumerate(cands, 1):
         g = grade_one(db_path(r, paths), answers.get(r["id"], ""), r["gold_sql"], SYNTH_TIMEOUT_S)
         outcomes[g["outcome"]] += 1
         if g["correct"]:
+            # An answer of just 0 (e.g. COUNT that matches nothing) is like an empty
+            # result: many wrong queries also return 0, so agreeing proves little.
+            rows, _, _ = run_sql(db_path(r, paths), r["gold_sql"], SYNTH_TIMEOUT_S)
+            if rows is not None and len(rows) == 1 and list(rows[0]) in ([0], [0.0]):
+                outcomes["agree, but answer is just 0 (dropped)"] += 1
+                continue
+            # Spider questions never have hints; the 7B sometimes wrote one anyway
+            # (even one giving away the answer), so blank it to match Spider's style.
+            if r["source"] == "spider":
+                r = {**r, "evidence": ""}
             agree.append(r)
         if i % 500 == 0:
             print(f"  graded {i}/{len(cands)}")
