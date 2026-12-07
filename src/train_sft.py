@@ -28,6 +28,7 @@ os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 import argparse
 import dataclasses
 import json
+import math
 import random
 import sys
 import time
@@ -316,6 +317,12 @@ def main():
     val_ds = Dataset.from_list([{k: e[k] for k in cols} for e in val]) if val else None
 
     # 4. Trainer
+    # Warmup as a number of steps (newer TRL ignores warmup_ratio): first 3% of steps.
+    per_step = cfg["batch_size"] * cfg["grad_accum"]
+    total_steps = cfg["max_steps"] if cfg["max_steps"] > 0 else \
+        math.ceil(len(train_ds) / per_step) * cfg["epochs"]
+    warmup_steps = math.ceil(cfg["warmup_ratio"] * total_steps)
+    print(f"[schedule] {total_steps} steps of {per_step} examples, warmup {warmup_steps} steps")
     repo_id = None if args.probe else hub_repo_id(cfg["hub_repo"])
     if args.wandb:
         os.environ.setdefault("WANDB_PROJECT", "text2sql")
@@ -324,7 +331,7 @@ def main():
         output_dir=str(out_dir), run_name=cfg["run_name"], seed=cfg["seed"],
         per_device_train_batch_size=cfg["batch_size"], per_device_eval_batch_size=cfg["batch_size"],
         gradient_accumulation_steps=cfg["grad_accum"],
-        learning_rate=cfg["lr"], lr_scheduler_type="linear", warmup_ratio=cfg["warmup_ratio"],
+        learning_rate=cfg["lr"], lr_scheduler_type="linear", warmup_steps=warmup_steps,
         num_train_epochs=cfg["epochs"], max_steps=cfg["max_steps"],
         optim="adamw_8bit", weight_decay=0.0,
         fp16=not is_bfloat16_supported(), bf16=is_bfloat16_supported(),
@@ -362,6 +369,8 @@ def main():
     # 5. Train
     resume = find_resume_checkpoint(out_dir, repo_id, cfg["run_name"], args.from_hub) \
         if args.resume else None
+    resumed_from = json.loads((Path(resume) / "trainer_state.json").read_text())["global_step"] \
+        if resume else 0
     torch.cuda.reset_peak_memory_stats()
     t0 = time.time()
     try:
@@ -373,6 +382,9 @@ def main():
         sys.exit(2)
     minutes = (time.time() - t0) / 60
     peak = torch.cuda.max_memory_reserved() / 1e9
+    if args.resume:
+        print(f"\n[resume] RESULT: started at step {resumed_from}, "
+              f"trained {trainer.state.global_step - resumed_from} steps in this session")
     print(f"\n[done] {trainer.state.global_step} steps in {minutes:.1f} min, "
           f"peak GPU memory {peak:.2f} of {gpu.total_memory / 1e9:.1f} GB")
 
@@ -393,6 +405,7 @@ def main():
     eval_losses = [(l["step"], round(l["eval_loss"], 4)) for l in logs if "eval_loss" in l]
     summary = {
         "run_name": cfg["run_name"], "config": cfg, "steps": trainer.state.global_step,
+        "resumed_from_step": resumed_from, "warmup_steps": warmup_steps,
         "minutes": round(minutes, 1), "peak_gpu_gb": round(peak, 2), "gpu": gpu.name,
         "train_loss_first": train_losses[0] if train_losses else None,
         "train_loss_last": train_losses[-1] if train_losses else None,
@@ -404,7 +417,7 @@ def main():
     upload_folder(final, repo_id, f"{cfg['run_name']}/adapter")
     print(f"[hub] adapter + run_summary.json → {repo_id}/{cfg['run_name']}/adapter")
     print(json.dumps({k: summary[k] for k in
-                      ["steps", "minutes", "peak_gpu_gb", "train_loss_first",
+                      ["steps", "resumed_from_step", "minutes", "peak_gpu_gb", "train_loss_first",
                        "train_loss_last", "eval_loss"]}, indent=1))
 
     # 7. Eyeball test: does the trained model answer in the right format?
