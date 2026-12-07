@@ -1,0 +1,25 @@
+# 3.2 — first real SFT run
+# Qwen2.5-Coder-1.5B-Instruct, QLoRA (4-bit frozen weights + LoRA rank 16), real data only.
+# Run: python -m src.train_sft --config configs/sft_r16.yaml --wandb --resume
+# For 3.3 experiments: copy this file, change ONE value, give it a new run_name.
+
+model: Qwen/Qwen2.5-Coder-1.5B-Instruct
+train_file: sft_train.jsonl      # 13,718 examples (3.3a will use sft_train_plus_synth.jsonl)
+val_file: sft_val.jsonl          # eval loss on a fixed 400-example subset
+run_name: sft-r16                # also the folder name in the HF repo text2sql-sft-runs
+
+max_seq_length: 8192             # 3.1 probe: fits with batch 2, peak 10.51 GB, 0 examples skipped
+lora_r: 16
+lora_alpha: 16
+
+lr: 2.0e-4                       # write with a dot: YAML reads "2e-4" as text, not a number
+epochs: 1                        # decide on a 2nd epoch after looking at the eval loss
+batch_size: 2
+grad_accum: 8                    # 2 x 8 = 16 examples per step -> about 858 steps
+warmup_ratio: 0.03               # turned into ~26 warmup steps by the script
+
+save_steps: 100                  # checkpoint + Hub upload every 100 steps (a crash loses at most 100)
+eval_steps: 200
+logging_steps: 10
+val_limit: 400
+seed: 42
