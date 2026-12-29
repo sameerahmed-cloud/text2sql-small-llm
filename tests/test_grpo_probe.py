@@ -2,7 +2,7 @@
 
 import sqlite3
 
-from src.grpo_probe import report, score_attempts
+from src.grpo_probe import choose_final, report, score_attempts
 
 
 def test_counts_right_and_wrong_attempts(tmp_path, capsys):
@@ -31,3 +31,9 @@ def test_counts_right_and_wrong_attempts(tmp_path, capsys):
     report(scored)
     line = next(l for l in capsys.readouterr().out.splitlines() if l.startswith("spider"))
     assert line.split()[1:] == ["3", "1", "1", "1"]     # questions, always wrong, mixed, always right
+
+
+def test_final_set_keeps_only_2_to_6_correct():
+    candidates = [{"id": k, "source": "spider", "db_id": "singers", "prompt_tokens": 10} for k in range(9)]
+    scored = [{"id": k, "n_correct": k} for k in range(9)]        # question k was right k times out of 8
+    assert [c["id"] for c in choose_final(candidates, scored)] == [2, 3, 4, 5, 6]
