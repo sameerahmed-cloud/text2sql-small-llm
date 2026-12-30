@@ -1,0 +1,21 @@
+# 4.2 — GRPO from the best SFT model (sft-r64)
+# Test: python -m src.train_grpo --config configs/grpo_r64.yaml --test
+# Real: python -m src.train_grpo --config configs/grpo_r64.yaml --wandb --resume
+
+model: Qwen/Qwen2.5-Coder-1.5B-Instruct
+start_from: sft-r64              # adapter in the HF repo text2sql-sft-runs; training continues from it
+run_name: grpo-r64
+
+num_generations: 4               # attempts per question
+questions_per_step: 4            # questions compared before each weight update
+max_completion_length: 256       # longest answer allowed, same as the exam
+temperature: 1.0                 # same randomness as the probe
+
+lr: 5.0e-6                       # 40x smaller than SFT: small, careful changes
+warmup_steps: 10
+epochs: 1                        # 1,336 questions / 4 per step = 334 steps
+scale_rewards: none              # keeps a 0.1 answer from being pushed as hard as a 1.0
+
+save_steps: 25                   # upload a checkpoint every 25 steps
+logging_steps: 1
+seed: 42
